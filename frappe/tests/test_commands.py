@@ -18,6 +18,7 @@ from frappe.installer import add_to_installed_apps, remove_app
 from frappe.utils import add_to_date, get_bench_relative_path, now
 from frappe.utils.backups import fetch_latest_backups
 
+import click
 
 # TODO: check frappe.cli.coloured_output to set coloured output!
 def supports_color():
@@ -118,7 +119,7 @@ class BaseTestCommands(unittest.TestCase):
 			kwargs = site
 
 		self.command = " ".join(command.split()).format(**kwargs)
-		print("{0}$ {1}{2}".format(color.silver, self.command, color.nc))
+		click.secho(self.command, fg="bright_black")
 		command = shlex.split(self.command)
 		self._proc = subprocess.run(command, input=cmd_input, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 		self.stdout = clean(self._proc.stdout)
